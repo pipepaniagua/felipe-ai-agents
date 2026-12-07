@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agents | Felipe Paniagua</title>
+  <meta name="description" content="Three pain points from a decade as an owner's rep, built as AI agents. The same checks, done by an agent, approved by a person. Built by Felipe Paniagua.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">AI Agents &middot; Construction Technology</p>
+    <h1>Three pain points. Three agents.</h1>
+    <p class="tagline">A decade as an owner&rsquo;s rep taught me where commercial work bleeds
+      time and money. These are three AI agents for that work, doing the
+      same checks I used to do by hand, with a person approving every
+      decision that moves money.</p>
+    <p class="meta">Built from real projects: NYU Langone, Westin Times Square, St. John&rsquo;s University</p>
+    <p class="actions">
+      <a class="btn btn-ghost" href="{{ personal_site_url }}">&larr; Back to Felipe&rsquo;s website</a>
+    </p>
+  </header>
+
+  <main>
+    <section>
+      <h2>How it works</h2>
+      <p>One system, three agents working the same way. Each agent runs a
+        structured workflow with AI steps (retrieval over the contract
+        documents and the master agreement, benchmark pricing, drafting)
+        and human approval
+        gates where money moves. The agent drafts and assembles; people
+        approve. Nothing auto-approves a payment, and every step leaves an
+        audit trail. Benchmark data is named per source: union wage sheets
+        and prevailing wage schedules for labor, RSMeans and supplier /
+        distributor pricing for materials, and the owner&rsquo;s own cost
+        history.</p>
+    </section>
+
+    <section id="agent-1" data-preview="1">
+      <h2>Agent 1: Change orders &amp; variations</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>The pain</h3>
+          <p>Contractor change requests arrive with thin backup, sit in review
+            for weeks, and get priced against a scope nobody can quickly
+            confirm. Every day of delay hands the contractor leverage, because
+            the schedule forces a fast, expensive approval. The owner loses
+            days and overpays.</p>
+        </div>
+        <div class="card">
+          <h3>How it works</h3>
+          <p>Seven stages, in hours instead of weeks: (1) validity check: is
+            this actually a change, or base scope? (2) master agreement check: markup caps, notice periods, labor basis, materials backup.
+            (3) benchmark pricing against named sources. (4) compliance
+            assembly for Unifier. (5) value-tiered approval routing. (6) contractor
+            response: when the review finds the contractor charging more than the work is worth, the workflow drafts the questions and the email asking them to revise and resubmit. (7) what we learned: the workflow learns from the human's own decisions, so the next review starts smarter.</p>
+        </div>
+        <div class="card">
+          <h3>The result</h3>
+          <p>In the demo case, a $48,500 claim validates at $31,339. The
+            owner saves $17,161 (35%) and recovers 5 schedule days, with a
+            review time of ~4 hours instead of ~3 weeks.</p>
+        </div>
+      </div>
+      <div class="diagram" id="agent-1-diagram">
+        <h3>How the workflow runs, step by step</h3>
+        <p class="diagram-pain"><strong>The pain:</strong> Change requests arrive with thin backup, sit in review for weeks, and get priced against a scope nobody can quickly confirm.</p>
+        <div class="diagram-flow" role="img" aria-label="Workflow diagram: change order, drawings, and the master agreement go in; stages run from validity check through master agreement check, benchmark pricing, compliance assembly, approval routing, and Learn; the output is a validated price with a compliance packet. Contractor response is a branch that only runs when the claim is overpriced.">
+          <div class="diagram-node diagram-io">
+            <span class="diagram-label">Inputs</span>
+            <span class="diagram-text">Change order, drawings, master agreement</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">1</span>
+            <span class="diagram-text">Validity check</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">2</span>
+            <span class="diagram-text">Master agreement</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">3</span>
+            <span class="diagram-text">Benchmark pricing</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">4</span>
+            <span class="diagram-text">Compliance</span>
+            <span class="diagram-sub">Unifier packet</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage diagram-gate">
+            <span class="diagram-num">5</span>
+            <span class="diagram-text">Approval routing</span>
+            <span class="diagram-tag">Human gate</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">7</span>
+            <span class="diagram-text">Learn</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-io">
+            <span class="diagram-label">Output</span>
+            <span class="diagram-text">Validated price, compliance packet</span>
+          </div>
+        </div>
+        <div class="diagram-branch">
+          <span class="diagram-elbow" aria-hidden="true">&#8627;</span>
+          <div class="diagram-node diagram-stage diagram-branch-node">
+            <span class="diagram-num">6</span>
+            <span class="diagram-text">Contractor response</span>
+            <span class="diagram-tag">Branch, only when needed</span>
+          </div>
+          <p class="diagram-branch-note">Only when the review finds the contractor charging more than the work is worth. The agent drafts the questions and the email asking them to revise and resubmit.</p>
+        </div>
+        <ol class="diagram-steps">
+          <li><strong>Stage 1, validity check.</strong> The claim comes in with the drawings and the contract documents. The agent checks each line against the scope and the schedule of values, and a line that is already base scope is flagged as base scope, not a change.</li>
+          <li><strong>Stage 2, master agreement check.</strong> The agent checks the claim against the master agreement: markup caps, notice periods, labor basis, and materials backup. Anything over the cap or missing backup is flagged with the clause it breaks.</li>
+          <li><strong>Stage 3, benchmark pricing.</strong> Each priced line is checked against named sources: RSMeans, wage sheets, and distributor pricing. The agent shows what the work should cost, line by line.</li>
+          <li><strong>Stage 4, compliance assembly.</strong> The validated review is assembled into a compliance packet for Unifier, with the backup memo, the benchmark table, and the checklist. Everything the approver needs is in one place.</li>
+          <li><strong>Stage 5, approval routing.</strong> The validated price routes by value: up to $10k to the PM, $10k&ndash;$50k to the Director, over $50k to the Owner Executive Committee. The approver signs the validated price, and that signature is the only human gate in the workflow.</li>
+          <li><strong>Stage 6, contractor response (branch).</strong> This step only runs when the review finds the contractor charging more than the work is worth. The agent drafts the questions and the email asking the contractor to revise and resubmit, and a person sends it.</li>
+          <li><strong>Stage 7, Learn.</strong> The human decisions on this review, approvals, corrections, and close-out, become the lessons for the next claim, so the next review starts with what this one taught us.</li>
+        </ol>
+        <p class="diagram-result"><strong>Sample CO-047:</strong> claimed $48,500, validated $31,339, saves $17,161 (35.4%), routes to Director.</p>
+      </div>
+      <p class="actions">
+        <a class="btn" href="https://change-order-review.onrender.com">Run it live</a>
+      </p>
+      <p class="small-note">Built with Python. The agent runs the full review (validity, master agreement, benchmark
+        pricing, compliance and approval routing) and prints the report.</p>
+    </section>
+
+    <section id="agent-2" data-preview="2">
+      <h2>Agent 2: Daily safety inspections from site photos</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>The pain</h3>
+          <p>Every day, someone has to walk the site and check it against the
+            safety rules: the owner&rsquo;s requirements, OSHA, the local
+            code. The walk only covers what one person sees, and the photos
+            taken along the way are rarely reviewed systematically. Problems
+            get found late, or not at all, and a missed violation can stop
+            work or hurt someone.</p>
+        </div>
+        <div class="card">
+          <h3>How it works</h3>
+          <p>Photos come in from the site, either the automatic Matterport
+            captures or photos taken by hand. The workflow reviews every
+            photo against the safety rules and regulations for the project,
+            flags what breaks a rule with the photo as evidence, and routes
+            each flag to the safety manager to confirm. Confirmed findings
+            are tracked until a new photo shows the fix.</p>
+        </div>
+        <div class="card">
+          <h3>The result</h3>
+          <p>Every photo reviewed, not a sample. Findings the same day they
+            are photographed, with the rule cited and the evidence attached,
+            and a close-out record the owner can show.</p>
+        </div>
+      </div>
+      <div class="diagram" id="agent-2-diagram">
+        <h3>How the workflow runs, step by step</h3>
+        <p class="diagram-pain"><strong>The pain:</strong> The daily walk only covers what one person sees, and the photos taken along the way are rarely reviewed. Problems get found late, or not at all.</p>
+        <div class="diagram-flow" role="img" aria-label="Workflow diagram: site photos, video, safety rules, and permits go in; stages run from photos in through review against the rules, flagging violations, safety manager confirmation, tracking to the fix, and Learn; the output is findings with evidence and a close-out record.">
+          <div class="diagram-node diagram-io">
+            <span class="diagram-label">Inputs</span>
+            <span class="diagram-text">Site photos, video, rules, permits</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">1</span>
+            <span class="diagram-text">Photos in</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">2</span>
+            <span class="diagram-text">Review vs rules</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">3</span>
+            <span class="diagram-text">Flag violations</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage diagram-gate">
+            <span class="diagram-num">4</span>
+            <span class="diagram-text">Manager confirms</span>
+            <span class="diagram-tag">Human gate</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">5</span>
+            <span class="diagram-text">Track to fix</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">6</span>
+            <span class="diagram-text">Learn</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-io">
+            <span class="diagram-label">Output</span>
+            <span class="diagram-text">Findings, close-out record</span>
+          </div>
+        </div>
+        <ol class="diagram-steps">
+          <li><strong>Stage 1, photos in.</strong> Photos and video arrive from the site, either the automatic Matterport captures or photos taken by hand. Every photo goes into the review, not a sample.</li>
+          <li><strong>Stage 2, review against the rules.</strong> Each photo is reviewed against the safety rules and regulations for the project: the owner requirements, OSHA, and the local code. The review is a structured check of every photo against the rules.</li>
+          <li><strong>Stage 3, flag violations.</strong> Anything that breaks a rule is flagged, with the rule cited and the photo attached as evidence. The flag says what is wrong and where it was seen.</li>
+          <li><strong>Stage 4, safety manager confirms.</strong> Each flag goes to the safety manager, who confirms it or clears it. Nothing becomes a finding until a person confirms it.</li>
+          <li><strong>Stage 5, track to the fix.</strong> Confirmed findings are tracked until a new photo shows the fix. The close-out record shows the finding, the evidence, and the fix.</li>
+          <li><strong>Stage 6, Learn.</strong> The human decisions on this inspection become the lessons for the next one, so the next day starts with what today taught us.</li>
+        </ol>
+        <p class="diagram-result"><strong>Sample INSP-2026-12-06:</strong> 3 findings (1 high, 2 medium), 1 pass, 1 permit flag.</p>
+      </div>
+      <p class="actions">
+        <a class="btn" href="https://safety-inspection-22cb.onrender.com">Run it live</a>
+      </p>
+    </section>
+
+    <section id="agent-3" data-preview="3">
+      <h2>Agent 3: Pay requisition review</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>The pain</h3>
+          <p>The contractor&rsquo;s pay requisition arrives claiming progress,
+            and somebody has to check it against what is actually built.
+            Pay for work that is not done yet, and the money is out the door
+            and hard to get back. Check it slowly, and the payment cycle
+            slips and the contractor stops work.</p>
+        </div>
+        <div class="card">
+          <h3>How it works</h3>
+          <p>The pay requisition from the contractor comes in with the most
+            recent photos and videos of the construction site and the
+            drawings. The workflow works out the percentage complete from
+            what the photos show, compares it to the schedule of values to
+            work out how much should be paid for the progress seen, and
+            compares that certified amount to what the contractor is
+            requesting.</p>
+        </div>
+        <div class="card">
+          <h3>The result</h3>
+          <p>A yes or no: this should go, or this should not go, with the
+            comments on the pay application and how it should be billed.
+            The agent recommends; the owner approves.</p>
+        </div>
+      </div>
+      <div class="diagram" id="agent-3-diagram">
+        <h3>How the workflow runs, step by step</h3>
+        <p class="diagram-pain"><strong>The pain:</strong> The pay requisition claims progress, and somebody has to check it against what is actually built. Pay for work not done yet, and the money is hard to get back.</p>
+        <div class="diagram-flow" role="img" aria-label="Workflow diagram: pay requisition, site photos, and drawings go in; stages run from intake through percentage complete, certified versus requested, yes or no decision, iteration loop, and Learn; the output is the certified amount with billing comments.">
+          <div class="diagram-node diagram-io">
+            <span class="diagram-label">Inputs</span>
+            <span class="diagram-text">Pay requisition, site photos, drawings</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">1</span>
+            <span class="diagram-text">Intake</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">2</span>
+            <span class="diagram-text">% complete</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">3</span>
+            <span class="diagram-text">Certified vs requested</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage diagram-gate">
+            <span class="diagram-num">4</span>
+            <span class="diagram-text">Yes or no</span>
+            <span class="diagram-tag">Human gate</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">5</span>
+            <span class="diagram-text">Iteration loop</span>
+            <span class="diagram-tag">Loops back</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-stage">
+            <span class="diagram-num">6</span>
+            <span class="diagram-text">Learn</span>
+          </div>
+          <span class="diagram-arrow" aria-hidden="true">&rarr;</span>
+          <div class="diagram-node diagram-io">
+            <span class="diagram-label">Output</span>
+            <span class="diagram-text">Certified amount, billing comments</span>
+          </div>
+        </div>
+        <ol class="diagram-steps">
+          <li><strong>Stage 1, intake.</strong> The contractor pay requisition arrives with the most recent site photos and videos and the drawings. Everything the review needs comes in together.</li>
+          <li><strong>Stage 2, percentage complete.</strong> The workflow works out the percentage complete from what the photos show, against the full scope in the drawings and the dollar amounts in the schedule of values.</li>
+          <li><strong>Stage 3, certified vs requested.</strong> The certified amount is compared to the amount the contractor is requesting. Any line claimed ahead of the work seen is called out with the overclaim.</li>
+          <li><strong>Stage 4, yes or no.</strong> The workflow gives a yes or no, with comments on the pay application and how it should be billed. The agent recommends, and the owner approves.</li>
+          <li><strong>Stage 5, iteration loop.</strong> If approved, the application goes to the architect for certification. If not approved, it goes back to the contractor to revise and resubmit, and the review runs again.</li>
+          <li><strong>Stage 6, Learn.</strong> The human decisions on this application become the lessons for the next one, so the next review starts with what this one taught us.</li>
+        </ol>
+        <p class="diagram-result"><strong>Sample PAY-004:</strong> requested $91,500, certified $72,850, overclaim $18,650 (20.4%), do not approve as submitted.</p>
+      </div>
+      <p class="actions">
+        <a class="btn" href="https://pay-requisition.onrender.com">Run it live</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Felipe Paniagua &middot; <a href="{{ personal_site_url }}">Back to the personal website</a></p>
+    <p class="small">This site is built with Python and Flask.</p>
+  </footer>
+  <script src="{{ url_for('static', filename='site.js') }}" defer></script>
+</body>
+</html>
