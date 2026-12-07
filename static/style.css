@@ -1,0 +1,215 @@
+/* AI agents site: the three agents Felipe built from a decade as an
+   owner's rep. Same navy/teal palette as the personal website.
+   Only the rules this single-page hub uses are kept here. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #eef1f5;
+  background: #0e1826;
+  line-height: 1.6;
+}
+a { color: #5ec4b6; }
+.hero {
+  background: #16233a;
+  color: #fff;
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+}
+.eyebrow {
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: .8rem;
+  color: #9db8d2;
+  margin: 0 0 .5rem;
+}
+.hero h1 { font-size: 2.6rem; margin: 0 0 .5rem; }
+.tagline { max-width: 640px; margin: 0 auto 1rem; color: #d7e0ea; }
+.meta { color: #9db8d2; margin: 0 0 1.5rem; }
+.btn {
+  display: inline-block;
+  background: #5ec4b6;
+  color: #16233a;
+  text-decoration: none;
+  font-weight: 600;
+  padding: .6rem 1.2rem;
+  border-radius: 6px;
+  margin: 0 .3rem;
+}
+.btn-ghost { background: transparent; color: #fff; border: 1px solid #7d93ab; }
+main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+section { margin-bottom: 2.5rem; }
+h2 {
+  font-size: 1.4rem;
+  color: #fff;
+  border-bottom: 2px solid #5ec4b6;
+  padding-bottom: .3rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.card {
+  background: #1a2a44;
+  border: 1px solid #2c4060;
+  border-radius: 8px;
+  padding: 1rem;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+}
+.card h3 { margin: 0 0 .3rem; font-size: 1rem; color: #fff; }
+.card p { margin: 0; font-size: .92rem; color: #c3d0de; }
+footer {
+  background: #16233a;
+  color: #d7e0ea;
+  text-align: center;
+  padding: 1.5rem;
+}
+footer a { color: #5ec4b6; }
+.small { font-size: .85rem; color: #9db8d2; }
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2rem; }
+}
+
+/* Scroll reveals: sections fade and rise slightly into view, once. */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* Floating preview that follows the cursor over an agent card, showing
+   that agent's live sample result. */
+.wf-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  width: 260px;
+  background: #1a2a44;
+  border: 1px solid #2c4060;
+  border-radius: 10px;
+  padding: .8rem 1rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .18s ease, visibility .18s ease;
+}
+.wf-preview.show { opacity: 1; visibility: visible; }
+.wf-preview-title { margin: 0 0 .3rem; font-weight: 700; color: #fff; font-size: .95rem; }
+.wf-preview-result { margin: 0 0 .5rem; font-size: .88rem; color: #c3d0de; }
+.wf-preview-run { margin: 0; font-size: .88rem; font-weight: 600; color: #5ec4b6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card { transition: none; }
+}
+
+/* Agent diagrams: a visual stage flow with a step-by-step walkthrough.
+   Desktop shows a horizontal flow (inputs left, output right); at 720px
+   and below the stages stack in a single column with down arrows. */
+.diagram {
+  scroll-margin-top: 70px;
+  background: #16233a;
+  border: 1px solid #2c4060;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+}
+.diagram h3 { margin: 0 0 .5rem; font-size: 1.05rem; color: #fff; }
+.diagram-pain { margin: 0 0 .25rem; font-size: .95rem; color: #c3d0de; }
+.diagram-pain strong { color: #fff; }
+.diagram-flow {
+  display: flex;
+  align-items: stretch;
+  gap: .3rem;
+  margin: 1rem 0 .8rem;
+}
+.diagram-node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .15rem;
+  background: #1a2a44;
+  border: 1px solid #2c4060;
+  border-radius: 8px;
+  padding: .55rem .4rem;
+  text-align: center;
+}
+.diagram-io { border-color: #5ec4b6; }
+.diagram-label {
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #5ec4b6;
+}
+.diagram-text { font-size: .78rem; line-height: 1.35; color: #eef1f5; }
+.diagram-stage .diagram-text { font-weight: 600; }
+.diagram-sub { font-size: .7rem; line-height: 1.3; color: #9db8d2; }
+.diagram-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #5ec4b6;
+  line-height: 1.1;
+}
+.diagram-arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  color: #5ec4b6;
+  font-weight: 700;
+  font-size: .9rem;
+  line-height: 1;
+}
+.diagram-gate { border: 2px solid #5ec4b6; }
+.diagram-tag {
+  font-size: .64rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #5ec4b6;
+}
+.diagram-branch {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 .9rem;
+  padding-left: .4rem;
+}
+.diagram-elbow {
+  flex: 0 0 auto;
+  color: #5ec4b6;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.diagram-branch-node {
+  flex: 0 0 200px;
+  border-style: dashed;
+  background: transparent;
+}
+.diagram-branch-note { margin: 0; font-size: .88rem; color: #9db8d2; }
+.diagram-steps { margin: .2rem 0 0; padding-left: 1.25rem; }
+.diagram-steps li { margin-bottom: .55rem; font-size: .95rem; color: #c3d0de; }
+.diagram-steps li strong { color: #fff; }
+.diagram-result {
+  margin: .9rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid #2c4060;
+  font-size: .92rem;
+  color: #c3d0de;
+}
+.diagram-result strong { color: #5ec4b6; }
+
+@media (max-width: 720px) {
+  .diagram-flow { flex-direction: column; }
+  .diagram-arrow { transform: rotate(90deg); }
+  .diagram-branch { flex-direction: column; align-items: stretch; padding-left: 0; }
+  .diagram-branch-node { flex: 1 1 auto; }
+  .diagram-elbow { align-self: center; }
+}
